@@ -1,0 +1,9 @@
+<resources>
+    <color name="hud_background">#000000</color>
+    <color name="hud_text">#E8FFCF</color>
+    <color name="hud_text_dim">#9FD98A</color>
+    <color name="hud_accent">#39FF6A</color>
+    <color name="control_bar_bg">#AA1A1A1A</color>
+    <color name="widget_bg">#1A1A1A</color>
+    <color name="purple_500">#6650a4</color>
+</resources>

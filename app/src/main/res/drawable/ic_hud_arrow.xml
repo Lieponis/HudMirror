@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A simple "continue straight" arrow. Rotated at runtime for left/right/u-turn. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#E8FFCF"
+        android:pathData="M48,8 L82,46 L62,46 L62,88 L34,88 L34,46 L14,46 Z" />
+</vector>
