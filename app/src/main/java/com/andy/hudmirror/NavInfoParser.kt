@@ -119,6 +119,18 @@ object NavInfoParser {
         }
     }
 
+    fun shortLabel(direction: TurnDirection): String = when (direction) {
+        TurnDirection.STRAIGHT -> "AHEAD"
+        TurnDirection.SLIGHT_RIGHT -> "SLIGHT\nRIGHT"
+        TurnDirection.RIGHT -> "RIGHT"
+        TurnDirection.SHARP_RIGHT -> "SHARP\nRIGHT"
+        TurnDirection.U_TURN -> "U-TURN"
+        TurnDirection.SHARP_LEFT -> "SHARP\nLEFT"
+        TurnDirection.LEFT -> "LEFT"
+        TurnDirection.SLIGHT_LEFT -> "SLIGHT\nLEFT"
+        TurnDirection.ROUNDABOUT -> "ROUND-\nABOUT"
+    }
+
     fun rotationDegrees(direction: TurnDirection): Float = when (direction) {
         TurnDirection.STRAIGHT -> 0f
         TurnDirection.SLIGHT_RIGHT -> 30f

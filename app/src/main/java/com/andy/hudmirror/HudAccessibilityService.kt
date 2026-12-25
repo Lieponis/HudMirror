@@ -162,10 +162,8 @@ class HudAccessibilityService : AccessibilityService(), LocationListener {
     private fun setDimmed(dimmed: Boolean) {
         val view = overlayView ?: return
         if (!overlayVisible) return
-        // Only the turn-by-turn cluster dims; speed/ETA stay legible.
-        view.findViewById<View>(R.id.hud_arrow).alpha = if (dimmed) 0.15f else 0.6f
-        view.findViewById<View>(R.id.hud_distance).alpha = if (dimmed) 0.15f else 1f
-        view.findViewById<View>(R.id.hud_street).alpha = if (dimmed) 0.15f else 0.6f
+        // The whole turn cluster dims when the user leaves Maps/Waze; speed stays legible.
+        view.findViewById<View>(R.id.turn_cluster).alpha = if (dimmed) 0.15f else 1f
     }
 
     private fun wakeControlBar() {
@@ -178,9 +176,10 @@ class HudAccessibilityService : AccessibilityService(), LocationListener {
     private fun applyNavInfo(info: NavInfo) {
         val view = overlayView ?: return
         view.findViewById<TextView>(R.id.hud_distance).text = info.distance ?: "--"
-        view.findViewById<TextView>(R.id.hud_street).text = info.street ?: ""
-        view.findViewById<TextView>(R.id.hud_eta).text = info.eta?.let { "ETA $it" } ?: ""
-        view.findViewById<ImageView>(R.id.hud_arrow).rotation = NavInfoParser.rotationDegrees(info.direction)
+        view.findViewById<TextView>(R.id.hud_street).text = info.street ?: "--"
+        view.findViewById<TextView>(R.id.hud_eta).text = "ETA " + (info.eta ?: "--")
+        view.findViewById<TextView>(R.id.hud_next_turn_label).text = NavInfoParser.shortLabel(info.direction)
+        view.findViewById<ImageView>(R.id.hud_arrow_big).rotation = NavInfoParser.rotationDegrees(info.direction)
     }
 
     // ---- Physical-mount rotation (0/90/180/270), independent of the
