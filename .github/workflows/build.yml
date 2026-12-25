@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch: {}
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,8 +33,18 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug --stacktrace
 
-      - name: Upload APK
+      - name: Upload APK (artifact)
         uses: actions/upload-artifact@v4
         with:
           name: HudMirror-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      - name: Commit APK into dist/ (so it can be fetched via plain git)
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/*.apk dist/HudMirror-debug.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f dist/HudMirror-debug.apk
+          git commit -m "ci: publish built debug APK [skip ci]" || echo "nothing to commit"
+          git push
