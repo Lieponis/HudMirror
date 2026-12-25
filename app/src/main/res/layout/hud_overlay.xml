@@ -70,16 +70,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
-                <TextView
-                    android:id="@+id/hud_next_turn_label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/hud_text_dim"
-                    android:textStyle="bold"
-                    android:textSize="16sp"
-                    android:maxWidth="90dp"
-                    android:gravity="center"
-                    android:text="NEXT"
+                <ImageView
+                    android:id="@+id/hud_next_turn_small"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:alpha="0.55"
+                    android:src="@drawable/ic_hud_arrow"
+                    android:contentDescription="@null"
                     app:layout_constraintEnd_toStartOf="@id/hud_arrow_big"
                     app:layout_constraintTop_toTopOf="@id/hud_arrow_big"
                     app:layout_constraintBottom_toBottomOf="@id/hud_arrow_big"
@@ -91,7 +88,7 @@
                     android:layout_height="176dp"
                     android:src="@drawable/ic_hud_arrow"
                     android:contentDescription="@null"
-                    app:layout_constraintStart_toEndOf="@id/hud_next_turn_label"
+                    app:layout_constraintStart_toEndOf="@id/hud_next_turn_small"
                     app:layout_constraintEnd_toStartOf="@id/hud_street"
                     app:layout_constraintTop_toTopOf="parent" />
 

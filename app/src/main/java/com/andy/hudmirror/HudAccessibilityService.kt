@@ -178,8 +178,9 @@ class HudAccessibilityService : AccessibilityService(), LocationListener {
         view.findViewById<TextView>(R.id.hud_distance).text = info.distance ?: "--"
         view.findViewById<TextView>(R.id.hud_street).text = info.street ?: "--"
         view.findViewById<TextView>(R.id.hud_eta).text = "ETA " + (info.eta ?: "--")
-        view.findViewById<TextView>(R.id.hud_next_turn_label).text = NavInfoParser.shortLabel(info.direction)
-        view.findViewById<ImageView>(R.id.hud_arrow_big).rotation = NavInfoParser.rotationDegrees(info.direction)
+        val rotation = NavInfoParser.rotationDegrees(info.direction)
+        view.findViewById<ImageView>(R.id.hud_arrow_big).rotation = rotation
+        view.findViewById<ImageView>(R.id.hud_next_turn_small).rotation = rotation
     }
 
     // ---- Physical-mount rotation (0/90/180/270), independent of the
