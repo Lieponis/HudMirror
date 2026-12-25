@@ -2,8 +2,10 @@
     <string name="app_name">HUD Mirror</string>
     <string name="accessibility_service_description">Reads the next turn, distance and ETA banner from Google Maps or Waze so HUD Mirror can show them large and mirrored for a windshield reflector. It does not read anything from other apps.</string>
 
-    <string name="main_intro">Turn-by-turn HUD for a windshield reflector mount.\n\nSetup (one time):\n1. Tap \"Enable accessibility service\" and turn on HUD Mirror.\n2. Open Google Maps or Waze and start a route.\n3. Tap \"Show HUD\" below, or add the HUD Mirror widget to the home screen so your dad can toggle it in one tap.\n\nThe HUD shows the next-turn arrow, distance, street and ETA in large mirrored text \u2014 point the phone screen-up into the reflector and it reads correctly in the windshield.</string>
+    <string name="main_intro">Turn-by-turn HUD for a windshield reflector mount.\n\nSetup (one time):\n1. Tap \"Enable accessibility service\" and turn on HUD Mirror.\n2. Tap \"Grant location access\" so the HUD can show live speed.\n3. Open Google Maps or Waze and start a route.\n4. Tap \"Show HUD\" below, or add the HUD Mirror widget to the home screen so your dad can toggle it in one tap.\n\nThe HUD shows live speed, ETA, and a smaller/faded next-turn arrow + distance + street, all mirrored. On the HUD itself, tap anywhere to reveal the top-right controls: \u21BB Rotate (cycles 0\u00b0/90\u00b0/180\u00b0/270\u00b0 \u2014 use this if the mount turns the phone sideways), \u2600+/\u2600\u2212 brightness, and \u2715 Close.</string>
     <string name="btn_open_accessibility_settings">Enable accessibility service</string>
+    <string name="btn_location_grant">Grant location access (for speed)</string>
+    <string name="btn_location_granted">Location access: granted \u2713</string>
     <string name="btn_toggle_hud">Show / Hide HUD</string>
     <string name="status_service_off">Accessibility service is OFF \u2014 enable it first</string>
     <string name="status_service_on">Accessibility service is ON</string>

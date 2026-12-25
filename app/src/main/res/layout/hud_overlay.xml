@@ -1,56 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Root is NOT mirrored. mirrored_content is flipped (scaleX = -1 set in
-     code) so it reads correctly in a windshield reflector. The control
-     strip stays unflipped and normal-reading for the person touching the
-     phone before it's mounted. -->
+<!-- overlay_root fills the real screen and is never transformed.
+     rotator is sized/rotated in code to match however the phone is
+     physically mounted (portrait vs. landscape reflector).
+     mirrored_content is flipped (scaleX = -1) inside the rotator so the
+     whole thing reads correctly in a windshield reflection, whichever way
+     the phone is turned. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/overlay_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/hud_background">
 
-    <LinearLayout
-        android:id="@+id/mirrored_content"
+    <FrameLayout
+        android:id="@+id/rotator"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:gravity="center">
+        android:layout_gravity="center">
 
-        <ImageView
-            android:id="@+id/hud_arrow"
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:src="@drawable/ic_hud_arrow"
-            android:contentDescription="@null" />
+        <LinearLayout
+            android:id="@+id/mirrored_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center">
 
-        <TextView
-            android:id="@+id/hud_distance"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textColor="@color/hud_text"
-            android:textStyle="bold"
-            android:textSize="64sp"
-            android:text="@string/widget_label" />
+            <!-- Speed: the dominant element -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
 
-        <TextView
-            android:id="@+id/hud_street"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:maxLines="1"
-            android:textColor="@color/hud_text_dim"
-            android:textSize="26sp" />
+                <View
+                    android:id="@+id/speed_tick"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/tick_dot" />
 
-        <TextView
-            android:id="@+id/hud_eta"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:textColor="@color/hud_text_dim"
-            android:textSize="18sp" />
+                <TextView
+                    android:id="@+id/hud_speed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/hud_text"
+                    android:textStyle="bold"
+                    android:textSize="88sp"
+                    android:text="--" />
 
-    </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginBottom="14dp"
+                    android:layout_gravity="bottom"
+                    android:textColor="@color/hud_text_dim"
+                    android:textSize="22sp"
+                    android:text="km/h" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/hud_eta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/hud_text"
+                android:textStyle="bold"
+                android:textSize="24sp" />
+
+            <!-- Next-turn cluster: intentionally smaller and faded now that
+                 speed is the primary readout. -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:alpha="0.6">
+
+                <ImageView
+                    android:id="@+id/hud_arrow"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:src="@drawable/ic_hud_arrow"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    android:id="@+id/hud_distance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:textColor="@color/hud_text_dim"
+                    android:textStyle="bold"
+                    android:textSize="34sp"
+                    android:text="" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/hud_street"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:maxLines="1"
+                android:alpha="0.6"
+                android:textColor="@color/hud_text_dim"
+                android:textSize="18sp" />
+
+        </LinearLayout>
+    </FrameLayout>
 
     <LinearLayout
         android:id="@+id/control_bar"
@@ -58,16 +115,43 @@
         android:layout_height="wrap_content"
         android:layout_gravity="top|end"
         android:background="@color/control_bar_bg"
-        android:padding="10dp"
+        android:padding="8dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btn_rotate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:text="\u21BB Rotate"
+            android:textColor="@color/hud_accent"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btn_dimmer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:text="\u2600\u2212"
+            android:textColor="@color/hud_accent"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btn_brighter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:text="\u2600\u002B"
+            android:textColor="@color/hud_accent"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/btn_close_hud"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:padding="6dp"
-            android:text="\u2715 Close HUD"
+            android:padding="8dp"
+            android:text="\u2715 Close"
             android:textColor="@color/hud_accent"
             android:textStyle="bold" />
 
